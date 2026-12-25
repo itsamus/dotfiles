@@ -17,34 +17,6 @@ esac
 ## Load the customized shell prompt
 [[ -e "$XDG_CONFIG_HOME/bash/crosh-prompt.bash" ]] && . "$XDG_CONFIG_HOME/bash/crosh-prompt.bash"
 
-# if [ "$EUID" -ne 0 ]; then
-#     source ~/.profile
-# fi
-
-
-
-
-# # #0000AA
-# blue_dir="\[\033[34m\]"
-#
-# # #ff5e5e
-# red_dot="\[\033[38;2;255;94;94m\]"
-#
-# reset="\[\033[0m\]"
-#
-# if [ "$EUID" -ne 0 ]; then
-#     export PS1="${red_dot}.${reset}${blue_dir}\W${reset} \$ "
-# else
-#     export PS1="${red_dot}.${reset}${blue_dir}\W${reset} # "
-# fi
-# PS1='\[\e[34m\]\u@\h:\w\$\[\e[0m\] '
-# PROMPT_COMMAND="history -a; history -n; __zoxide_hook; set_custom_prompt"
-
-## Prompt command
-# PROMPT_COMMAND="history -a; history -n; __zoxide_hook"
-
-# export XCURSOR_THEME="$(printf '%s\n' /usr/share/icons/*/cursors | awk -F/ '{print $(NF-1)}' | shuf -n 1)"
-
 
 ## ─────────────────────────────────────────────────────────────────────────────
 ## 3.ALIASES
@@ -148,16 +120,6 @@ eval "$(zoxide init bash)"
 
 eval "$(luarocks path --local)"
 
-export GH_TOKEN="$(pass github/token)" # Github
-# export CROC_SECRET="$(pass croc/secret)"
-
-files=("$HOME/Downloads/fallout"/*/*.png)
-if [[ -e "${files[0]}" ]]; then
-    # Kies een willekeurige index uit de totale lengte van de array
-    random_file="${files[RANDOM % ${#files[@]}]}"
-    ln -sf "$random_file" "$HOME/.config/kitty/current_fallout.png"
-fi
-
 
 ## ─────────────────────────────────────────────────────────────────────────────
 
@@ -179,8 +141,3 @@ fi
 # GPG-agent voorbereiden voor Crostini
 export GNUPGHOME="$HOME/.config/gnupg"
 gpgconf --launch gpg-agent >/dev/null 2>&1
-
-
-# source ~/.config/fzf/fzf-tab-completion/bash/fzf-bash-completion.sh
-# bind -x '"\t": fzf_bash_completion'
-

@@ -343,21 +343,3 @@ end, { buffer = true, expr = true, silent = true })
 
 
 -- ─────────────────────────────────────────────────────────────────────────────
--- 11.Diary-Daily-File-Format
-
--- local function open_diary_yyyymmdd()
---   local path = vim.fn["vimwiki#vars#get_wikilocal"]("path")
---   local diary_rel = vim.fn["vimwiki#vars#get_wikilocal"]("diary_rel_path")
---   local ext = vim.fn["vimwiki#vars#get_wikilocal"]("ext")
---
---   if path == "" or diary_rel == "" or ext == "" then
---     vim.notify("Vimwiki diary-pad is nog niet beschikbaar in deze buffer", vim.log.levels.WARN)
---     return
---   end
---
---   local dir = vim.fs.joinpath(path, diary_rel)
---   local target = vim.fs.joinpath(dir, os.date("%Y%m%d") .. ext)
---
---   vim.fn.mkdir(dir, "p")
---   vim.cmd("edit " .. vim.fn.fnameescape(target))
--- end

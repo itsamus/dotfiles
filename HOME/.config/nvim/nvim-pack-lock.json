@@ -4,6 +4,14 @@
       "rev": "0abc8f390b278c3b4aabc4c004ac8a088b65cf24",
       "src": "https://github.com/L3MON4D3/LuaSnip"
     },
+    "backpack.nvim": {
+      "rev": "d7511ab9fba762f2acfe9a6e460dcc6a68d42027",
+      "src": "https://github.com/Mitch1000/backpack.nvim"
+    },
+    "base16-nvim": {
+      "rev": "9c56a279357d39b8d2f07089d925ee9914572ba5",
+      "src": "https://github.com/RRethy/base16-nvim"
+    },
     "blink.cmp": {
       "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
       "src": "https://github.com/saghen/blink.cmp",
@@ -32,6 +40,14 @@
     "goyo.vim": {
       "rev": "9c72fdf2d202914318581f9f0dd09fd102f8504d",
       "src": "https://github.com/junegunn/goyo.vim"
+    },
+    "iceberg.vim": {
+      "rev": "23835d5ed696436f716cbfdb56a93a7850fe3b18",
+      "src": "https://github.com/cocopon/iceberg.vim"
+    },
+    "lackluster.nvim": {
+      "rev": "70dd682e564784893b984deb51dd5ddd263c8cc7",
+      "src": "https://github.com/slugbyte/lackluster.nvim"
     },
     "mason-lspconfig.nvim": {
       "rev": "e17625cdc8c2650787467398e02c5d63a2cde966",
@@ -144,6 +160,10 @@
     "vimwiki.bak": {
       "rev": "a54a3002e229c4b43d69ced170ff77663a5b2c40",
       "src": "https://github.com/vimwiki/vimwiki"
+    },
+    "wisteria.nvim": {
+      "rev": "10af7f1f0dd90f6cf0bad17d35ee5c0b05d50ae4",
+      "src": "https://github.com/masisz/wisteria.nvim"
     },
     "zen-mode.nvim": {
       "rev": "8564ce6d29ec7554eb9df578efa882d33b3c23a7",

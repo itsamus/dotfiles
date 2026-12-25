@@ -35,8 +35,10 @@ alias you="xdg-open https://www.youtube.com/"
 # abook is @ scripts
 # alias wget='wget --hsts-file="$XDG_STATE_HOME/wget-hsts'
 alias bat='echo -e "this was run by a script [bat = batcat]\n" && batcat'       # Cat replacement
-alias ddgr='bash $HOME/.config/shell/functions/ddgr.bash'
+alias ddgr='__DDGR'
 alias calc='qalc'        # Run the calculator
+alias sl='SL_RUN'
+alias gh='GH_RUN'
 alias cp='cp -ir'        # Copy a file or directory
 alias df='df_logic'     # Free disk space || size current folder
 alias h='history'        # Show the history

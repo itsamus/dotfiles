@@ -20,6 +20,35 @@ end)
 
 
 -- ─────────────────────────────────────────────────────────────────────────────
+
+now(function()
+    add({
+        { src = "https://github.com/Mitch1000/backpack.nvim" },
+    })
+end)
+
+now(function()
+    add({
+        { src = "https://github.com/RRethy/base16-nvim" },
+    })
+end)
+
+now(function()
+    add({
+        { src = "https://github.com/cocopon/iceberg.vim" },
+    })
+    -- vim.cmd.colorscheme("iceberg")
+end)
+
+now(function()
+    add({
+        { src = "https://github.com/slugbyte/lackluster.nvim" },
+    })
+    -- vim.cmd.colorscheme("lackluster")
+end)
+    -- vim.cmd.colorscheme("minimum")
+
+-- ─────────────────────────────────────────────────────────────────────────────
 -- 1.2.Webdevicons
 
 now(function()
@@ -28,6 +57,7 @@ now(function()
     })
     require("plugins.webdivicons")
 end)
+
 
 
 -- ─────────────────────────────────────────────────────────────────────────────

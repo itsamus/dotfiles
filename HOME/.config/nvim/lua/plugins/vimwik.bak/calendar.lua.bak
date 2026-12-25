@@ -1,4 +1,0 @@
-return {
-		use_calendar = 1,
-		calendar_action = "vimwiki#diary#calendar_action",
-}

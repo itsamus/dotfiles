@@ -33,12 +33,12 @@ function M.setup()
 
       local lines = {
         sep,
-        " tite      :  " .. filename,
-        " status    :  -",
-        " deadline  :  -",
-        " source    :  " .. source_link,
-        " tags      :  -",
-        " created   :  " .. created,
+        " Title     :  " .. filename,
+        " Status    :  -",
+        " Deadline  :  -",
+        " Source    :  " .. source_link,
+        " Tags      :  -",
+        " Created   :  " .. created,
         sep,
         "",
       }
