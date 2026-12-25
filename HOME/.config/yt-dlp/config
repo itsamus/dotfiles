@@ -3,20 +3,7 @@
 ## ─────────────────────┴───────────────────────────────────────────────────────
 ## Table of Contents
 
-## 1. Quicksettings
-## 2. Default Settings
-## 2.1 General Settings
-## 3. Optional Settings
-## 3.1 General Settings
-## 3.2 Network Settings
-## 3.3 Video Selection
-## 3.4 Download Settings
-## 3.5 Workarounds
-## 3.6 Authentication Settings
-## 3.7 Post-Processing Settings
-
-## ─────────────────────────────────────────────────────────────────────────────
-## 1. Quicksettings
+## 1.Quick-Settings
 
 # --config-locations PATH
 # Location of the main configuration file; either the path to the config or its containing directory ("-" for stdin).  Can be used multiple times and inside oth‐
@@ -39,9 +26,8 @@
 # Video format code, see "FORMAT SELECTION" for more details
 
 
-
 ## ─────────────────────────────────────────────────────────────────────────────
-## 2. Default Settings
+## 2.Default-Settings
 
 # Update this program to the latest version
 --update
@@ -57,7 +43,7 @@
 # Whether to emit color codes in output, optionally prefixed by the STREAM (stdout or stderr) to apply the setting to.  Can be one of "always", "auto" (default),
 # "never",  or  "no_color"  (use non color terminal sequences).  Use "auto-tty" or "no_color-tty" to decide based on terminal support only.  Can be used multiple
 # times
---color "always"
+--color "auto"
 
 # -o, --output [TYPES:]TEMPLATE
 # Output filename template; see "OUTPUT TEMPLATE" for details
@@ -85,35 +71,35 @@
 
 # --write-subs
 # Write subtitle file
---write-subs
+# --write-subs
 
 # --write-auto-subs
 # Write automatically generated subtitle file (Alias: --write-automatic-subs)
---write-auto-subs
+# --write-auto-subs
 
 # --sub-format FORMAT
 # Subtitle format; accepts formats preference separated by "/", e.g.  "srt" or "ass/srt/best"
---sub-format "srt"
+# --sub-format "srt"
 
 # --sub-langs LANGS
 # Languages of the subtitles to download (can be regex) or "all" separated by commas, e.g.  --sub-langs "en.*,ja" (where "en.*" is a regex pattern  that  matches
 # "en"  followed  by  0  or  more  of any character).  You can prefix the language code with a "-" to exclude it from the requested languages, e.g.  --sub- langs
 # all,-live_chat.  Use --list-subs for a list of available language tags
---sub-langs "en"
+# --sub-langs "en"
 
 # -x, --extract-audio
 # Convert video files to audio-only files (requires ffmpeg and ffprobe)
---extract-audio
+# --extract-audio
 
 # --audio-format FORMAT
 # Format to convert the audio to when -x is used.  (currently supported: best (default), aac, alac, flac, m4a, mp3, opus, vorbis, wav).  You can specify multiple
 # rules using similar syntax as --remux-video
---audio-format m4a
+# --audio-format mp3
 
 # --audio-quality QUALITY
 # Specify ffmpeg audio quality to use when converting the audio with -x.  Insert a value between 0 (best) and 10 (worst) for VBR or a specific bitrate like  128K
 # (default 5)
---audio-quality 0
+# --audio-quality 0
 
 # --embed-thumbnail
 # Embed thumbnail in the video as cover art
@@ -130,7 +116,7 @@
 # --convert-subs FORMAT
 # Convert  the  subtitles  to another format (currently supported: ass, lrc, srt, vtt).  Use "--convert-subs none" to disable conversion (default) (Alias: --con‐
 # vert- subtitles)
---convert-subs lrc
+# --convert-subs lrc
 
 # --convert-thumbnails FORMAT
 # Convert the thumbnails to another format (currently supported: jpg, png, webp).  You can specify multiple rules using similar syntax as  "--remux-video".   Use
@@ -139,9 +125,9 @@
 
 
 ## ─────────────────────────────────────────────────────────────────────────────
-## 3. Optional Settings
+## 3.Optional-Settings
 
-## 3.1 General Settings
+## 3.1.General Settings
 
 # --list-extractors
 # List all supported extractors and exit
@@ -162,9 +148,8 @@
 # file
 
 
-
 ## ─────────────────────────────────────────────────────────────────────────────
-## 3.2 Network Settings
+## 3.2.Network-Settings
 
 # --impersonate CLIENT[:OS]
 # Client  to  impersonate for requests.  E.g.  chrome, chrome-110, chrome:windows-10.  Pass --impersonate="" to impersonate any client.  Note that forcing imper‐
@@ -181,7 +166,7 @@
 
 
 ## ─────────────────────────────────────────────────────────────────────────────
-## 3.3 Video Settings
+## 3.3.Video-Settings
 
 # -I, --playlist-items ITEM_SPEC
 # Comma-separated playlist_index of the items to download.  You can specify a range using "[START]:[STOP][:STEP]".  For backward compatibility, START-STOP is al‐
@@ -190,7 +175,7 @@
 
 
 ## ─────────────────────────────────────────────────────────────────────────────
-## 3.4 Download Settings
+## 3.4.Download-Settings
 
 # -N, --concurrent-fragments N
 # Number of fragments of a dash/hlsnative video that should be downloaded concurrently (default is 1)
@@ -199,14 +184,14 @@
 
 
 ## ─────────────────────────────────────────────────────────────────────────────
-## 3.5 Workarounds
+## 3.5.Workarounds
 
 # --no-check-certificates
 # Suppress HTTPS certificate validation
 
 
 ## ─────────────────────────────────────────────────────────────────────────────
-## 3.6 Authentication Settings
+## 3.6.Authentication-Settings
 
 # --client-certificate CERTFILE
 # Path to client certificate file in PEM format.  May include the private key
@@ -219,7 +204,7 @@
 
 
 ## ─────────────────────────────────────────────────────────────────────────────
-## 3.7 Post-Processing Settings
+## 3.7.Post-Processing-Settings
 
 # --remux-video FORMAT
 # Remux  the video into another container if necessary (currently supported: avi, flv, gif, mkv, mov, mp4, webm, aac, aiff, alac, flac, m4a, mka, mp3, ogg, opus,

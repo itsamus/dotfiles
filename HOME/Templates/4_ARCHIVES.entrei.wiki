@@ -1,0 +1,32 @@
+---------------------------------------------
+ tite     :
+ status   :
+ deadline :
+ source   : 
+ tags     :  :voorbeeld:tags:para:
+ created  :  26-04-14  12:00
+---------------------------------------------
+
+= [ARCHIEF] Naam van het Project / Onderwerp =
+
+
+== Archief-samenvatting & Terugblik ==
+  **Reden van archiveren:** (Bijv. "Project succesvol afgerond", "Geen prioriteit meer", of "Overgedragen aan collega")
+  **Belangrijkste resultaat / uitkomst:** (Wat heeft dit opgeleverd of wat is de eindstatus?)
+  **Lessen voor de toekomst:** (Wat ging goed, of wat zou ik een volgende keer anders doen?)
+
+
+
+== Belangrijkste naslagwerk ==
+  **Eindproduct / Deliverable:** [[link-naar-eindresultaat]] of URL
+  **Relevante contacten:** 
+
+
+
+
+== Initional Note ==
+
+
+
+---
+*(Plak hieronder de oorspronkelijke inhoud van de notitie, of laat de bestaande secties hieronder staan)*

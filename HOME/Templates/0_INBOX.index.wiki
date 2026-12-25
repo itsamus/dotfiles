@@ -1,0 +1,35 @@
+%%                                      _      _                                                  %%
+%%                                     (_)_ _ | |__  _____ __                                     %%
+%%                                     | | ' \| '_ \/ _ \ \ /                                     %%
+%%                                     |_|_||_|_.__/\___/_\_\                                     %%
+          == Temporary holding bay. Capture fast, process regularly, aim for Inbox Zero. ==         
+
+= TRIAGE QUEUE =
+- Source                 Tags                  Date
+
+
+
+
+
+
+= QUICK SCRATCHPAD = 
+- Unprocessed thoughts, links, and raw notes waiting to be clarified.
+- Source                 Tags                  Date
+
+
+
+
+
+
+= SOMEDAY / MAYBE =
+- Interesting ideas that are not ready for 1_PROJECTS yet, reviewed periodically.
+- Source                 Tags                  Date
+
+
+
+
+
+
+= MAINTENANCE =
+- [ ] Daily: Dump loose notes and tasks here without worrying about structure.
+- [ ] Weekly: Process every item to 1_PROJECTS, 2_AREAS, 3_RESOURCES, or 4_ARCHIVES until empty.

@@ -1,45 +1,79 @@
-#!/usr/bin/env -S bash
+#!/usr/bin/env bash
 
-source $XDG_CONFIG_HOME/yt-dlp/.venv/bin/activate
+source "$XDG_CONFIG_HOME/yt-dlp/.venv/bin/activate"
 
-# Controleer of whiptail is geïnstalleerd
+# Check if whiptail is installed
 if ! command -v whiptail &> /dev/null; then
     echo "Fout: whiptail is niet geïnstalleerd."
     exit 1
 fi
 
-# 1. Menu voor Playlist instelling
-PLAYLIST_CHOICE=$(whiptail --title "YT-DLP - Playlist Optie" --menu "Wil je hele playlists downloaden of alleen losse video's?" 15 60 2 \
-    "1" "Alleen losse video downloaden (--no-playlist)" \
-    "2" "Hele playlist downloaden (--yes-playlist)" 3>&1 1>&2 2>&3)
+# 1.Main-Menu
+CHOICE=$(whiptail --title "YT-DLP" --menu "Choose download option:" 15 60 3 \
+    "1" "Download a video" \
+    "2" "Download audio (single)" \
+    "3" "Download audio (multi)" 3>&1 1>&2 2>&3)
 
 if [ $? -ne 0 ]; then
-    echo "Geannuleerd."
+    echo "Cancelled by user"
     exit 0
 fi
 
-case $PLAYLIST_CHOICE in
-    1) PL_ARG="--no-playlist" ;;
-    2) PL_ARG="--yes-playlist" ;;
+case $CHOICE in
+    1) 
+        CHOICE_ARGS=(--no-playlist --format "bv*+ba/b*" --merge-output-format mp4 -o "%(title)s.%(ext)s")
+        YT_DOWNLOAD_PATH="$HOME/Videos"
+        ;;
+    2) 
+        CHOICE_ARGS=(--no-playlist --extract-audio --audio-format mp3 --audio-quality 0)
+        ;;
+    3) 
+        CHOICE_ARGS=(--yes-playlist --extract-audio --audio-format mp3 --audio-quality 0)
+        ;;
+    *)
+        echo "Invalid choice"
+        exit 1
+        ;;
 esac
 
-# 2. Inputbox voor de downloadmap
-DOWNLOAD_PATH=$(whiptail --title "YT-DLP - Download Pad" --inputbox "Voer het pad in waar de bestanden opgeslagen moeten worden:" 10 60 "$HOME/Music" 3>&1 1>&2 2>&3)
+if [ -z "${YT_DOWNLOAD_PATH:-}" ]; then
+    if [ -d "/mnt/chromeos/shared/removable/music_32GB/Music" ]; then
+        YT_DOWNLOAD_PATH="/mnt/chromeos/shared/removable/music_32GB/Music"
+    else
+        YT_DOWNLOAD_PATH="$HOME/Music"
+    fi
+fi
+
+
+## ─────────────────────────────────────────────────────────────────────────────
+# 2.Inputbox-Download-Path
+DOWNLOAD_PATH=$(whiptail --title "Download Path" --inputbox "Path to save the downloads:" 10 60 "$YT_DOWNLOAD_PATH" 3>&1 1>&2 2>&3)
 
 if [ $? -ne 0 ]; then
-    echo "Geannuleerd."
+    echo "Cancelled by user"
     exit 0
 fi
 
-# 3. Inputbox voor de download URL
-VIDEO_URL=$(whiptail --title "YT-DLP - Download URL" --inputbox "Voer de YouTube (of media) URL in:" 10 60 "" 3>&1 1>&2 2>&3)
+
+## ─────────────────────────────────────────────────────────────────────────────
+# 3.Inputbox-URL
+VIDEO_URL=$(whiptail --title "URL" --inputbox "Insert URL" 10 60 "" 3>&1 1>&2 2>&3)
 
 if [ $? -ne 0 ] || [ -z "$VIDEO_URL" ]; then
-    echo "Geannuleerd of geen URL ingevoerd."
+    echo "Cancelled by user or no URL was provided"
     exit 0
 fi
 
-# Voer yt-dlp uit met de gekozen opties, pad en de ingevoerde URL
-yt-dlp $PL_ARG -P "$DOWNLOAD_PATH" "$VIDEO_URL" "$@"
 
-echo -e "\n \n this was executed with an alias that ran a script \n"
+## ─────────────────────────────────────────────────────────────────────────────
+
+SUB_ARGS=(--write-subs --write-auto-subs --sub-langs "en" --convert-subs lrc --sleep-subtitles 15)
+
+## ─────────────────────────────────────────────────────────────────────────────
+# 4.Execute yt-dlp
+yt-dlp "${CHOICE_ARGS[@]}" "${SUB_ARGS[@]}" --ignore-errors -P "$DOWNLOAD_PATH" "$VIDEO_URL"
+
+echo -e "\nthis was executed with an alias that ran a script\n"
+
+
+## ─────────────────────────────────────────────────────────────────────────────

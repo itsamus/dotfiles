@@ -1,8 +1,8 @@
 local hl = vim.api.nvim_set_hl
 
--- | light | normal | dark | 
+-- | light | normal | dark |
 -- | :---: | :---: | :---: |
--- | #5D677B | #2E3440 | #1E222A | 
+-- | #5D677B | #2E3440 | #1E222A |
 -- | #E2A3A9 | #BF616A | #86323B |
 -- | #D1DFC4 | #A3BE8C | #688251 |
 -- | #F6E7C9 | #EBCB8B | #8E7238 |
@@ -11,9 +11,31 @@ local hl = vim.api.nvim_set_hl
 -- | #C8E2EA | #88C0D0 | #4E8192 |
 -- | #F5F7FA | #E5E9F0 | #ABB1BD |
 
-hl(0, "Cursor",       { fg = "#BF616a", bg = "#2e3440"})  --       xxx cterm=reverse guifg=bg guibg=fg
-hl(0, "CursorLine",   { fg = "NONE",    bg = "#2e3440", bold = true, italic = false, underline = false, undercurl = false, strikethrough = false})
-hl(0, "CursorLineNr", { fg = "#BF616A", bg = "NONE",    bold = true, italic = false, underline = false, undercurl = false, strikethrough = false })
+hl(0, "Cursor", { fg = "#BF616a", bg = "NONE" })
+hl(0, "CursorLine", {
+	fg = "NONE",
+	bg = "#86323b",
+	bold = true,
+	italic = false,
+	underline = false,
+	undercurl = false,
+	strikethrough = false,
+})
+hl(0, "CursorLineNr", {
+	fg = "#1e222a",
+	bg = "#BF616A",
+	bold = true,
+	italic = false,
+	underline = false,
+	undercurl = false,
+	strikethrough = false,
+})
+hl(0, "CursorLineSign", {
+	bg = "#BF616A",
+})
+hl(0, "CursorLineSign", {
+	bg = "#BF616A",
+})
 
 -- SpecialKey     xxx links to Special
 -- EndOfBuffer    xxx links to NonText

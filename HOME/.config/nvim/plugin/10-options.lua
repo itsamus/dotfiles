@@ -52,14 +52,14 @@ set.guicursor = { -- 	GUI: settings for cursor shape and blinking
 set.icon = true --  let Vim set the text of the window icon
 set.iconstring = "Neovim - %t" --  string to use for the Vim icon text
 set.list = true --  show <Tab> and <EOL>
-set.listchars = {
-	eol = "$",
-	tab = " ‧",
-	-- space = "",
-	multispace = " ‧",
-	leadtab = "🯟──",
-	leadmultispace = "🯟──",
-}
+-- set.listchars = {
+-- 	eol = "$",
+-- 	tab = " ‧",
+-- 	-- space = "",
+-- 	multispace = " ‧",
+-- 	leadtab = "🯟──",
+-- 	leadmultispace = "🯟──",
+-- }
 set.number = true -- 	print the line number in front of each line
 -- set.relativenumber -- 	show relative line number in front of each line
 vim.api.nvim_create_autocmd("ModeChanged", {
@@ -74,6 +74,7 @@ vim.api.nvim_create_autocmd("ModeChanged", {
 		end
 	end,
 })
+set.scrolloff = 12
 set.termguicolors = true -- 	enable 24-bit RGB color in the TUI
 
 -- Tabs & Indentation
@@ -136,12 +137,15 @@ set.complete = { -- specify how Insert mode completion works
 	-- "f",         -- scan the buffer names (as opposed to buffer contents)
 }
 -- set.completefunc -- 	function to be used for Insert mode completion
-set.completeopt = { -- 	options for Insert mode completion
-	"fuzzy",
-	"menuone",
-	"popup",
-	"preview",
-}
+-- set.completeopt = { -- 	options for Insert mode completion
+-- 	"fuzzy",
+-- 	"menuone",
+-- 	"popup",
+-- 	"preview",
+-- }
+set.completeopt = { "menu", "menuone", "noselect", "popup" }
+
+
 set.dictionary = "/usr/share/dict/american-english-insane" -- 	list of file names used for keyword completion
 set.omnifunc = "v:lua.vim.lsp.omnifunc" -- 	function for filetype-specific completion
 set.spell = true -- 	enable spell checking
@@ -149,6 +153,43 @@ set.spellcapcheck = [[[.?!]\_[\])'"	 ]\+]] -- 	pattern to locate end of a senten
 -- set.spellfile  -- 	files where |zg| and |zw| store words
 set.spelllang = "en" -- 	language(s) to do spell checking for
 
+-- ============================================================================
+-- Enable native omnicompletion fallback when no filetype-specific omnifunc is set
+vim.api.nvim_create_autocmd("FileType", {
+    group = vim.api.nvim_create_augroup("NativeOmniCompletion", { clear = true }),
+    callback = function(ev)
+        if vim.bo[ev.buf].omnifunc == "" then
+            vim.bo[ev.buf].omnifunc = "syntaxcomplete#Complete"
+        end
+    end,
+    desc = "Set syntaxcomplete#Complete as fallback omnifunc",
+})
+
+set.signcolumn = "yes"
+set.updatetime = 250
+set.winborder = "rounded"
+
+vim.diagnostic.config({
+    virtual_text = {
+        spacing = 4,
+        source = "if_many",
+        prefix = "●",
+    },
+    signs = true,
+    underline = true,
+    update_in_insert = false,
+    severity_sort = true,
+    float = {
+        border = "rounded",
+        source = "if_many",
+        header = "",
+        prefix = "",
+    },
+    jump = {
+        wrap = true,
+    },
+})
+-- ============================================================================
 -- Windows & Layout
 set.cmdheight = 0 -- 	number of lines to use for the command-line
 -- set.previewheight -- 	height of the preview window
@@ -165,6 +206,9 @@ set.cmdheight = 0 -- 	number of lines to use for the command-line
 -- })
 -- set.previewwindow -- 	identifies the preview window
 -- set.pumheight -- 	maximum number of items to show in the popup menu
+set.pumheight = 10
+set.pumblend = 10
+set.shortmess:append("c")
 -- set.pumwidth -- 	minimum width of the popup menu
 set.splitbelow = true -- 	new window from split is below the current one
 set.splitkeep = "screen" -- 	determines scroll behavior for split windows
@@ -644,3 +688,49 @@ vim.diagnostic.config({
 set.autoread = true -- 	autom. read file when changed outside of Vim
 -- set.autowrite -- 	automatically write file if changed
 -- set.autowriteall -- 	as 'autowrite', but works with more commands
+-- Native completion and popup menu options
+
+
+-- Native LSP UI, timing, and diagnostic options
+
+
+-- ============================================================================
+-- Native Neovim LSP Options Reference (Neovim 0.11+ / 0.13)
+-- ============================================================================
+-- Vim/Buffer/Window options used with native LSP:
+--   vim.opt.omnifunc = "v:lua.vim.lsp.omnifunc"       -- <C-x><C-o> LSP completion
+--   vim.opt.tagfunc = "v:lua.vim.lsp.tagfunc"         -- <C-]> LSP tag lookup
+--   vim.opt.formatexpr = "v:lua.vim.lsp.formatexpr()" -- gq LSP formatting
+--   vim.opt.foldexpr = "v:lua.vim.lsp.foldexpr()"     -- LSP folding (with foldmethod = "expr")
+--   vim.opt.foldtext = "v:lua.vim.lsp.foldtext()"     -- LSP closed fold text
+--   vim.opt.completeopt = { "menu", "menuone", "noselect", "popup", "fuzzy" } -- Completion menu behavior
+--   vim.opt.signcolumn = "yes"                        -- Always show signcolumn for diagnostics
+--   vim.opt.updatetime = 250                          -- CursorHold delay (ms) for hover/diagnostics
+--   vim.opt.winborder = "rounded"                     -- Default border for floating windows (hover, signature, diagnostics)
+--   vim.opt.pumheight = 10                            -- Max items in popup menu
+--   vim.opt.pumblend = 10                             -- Popup menu transparency
+--   vim.opt.winblend = 0                              -- Floating window transparency
+--
+-- Native vim.lsp configuration & feature toggles:
+--   vim.lsp.config("*", { capabilities = ..., root_markers = ... }) -- Global LSP server defaults
+--   vim.lsp.config("<server>", { cmd = ..., filetypes = ..., settings = ... }) -- Server-specific config
+--   vim.lsp.enable("<server>")                        -- Enable configured LSP server(s)
+--   vim.lsp.inlay_hint.enable(true)                   -- Inline type/parameter hints
+--   vim.lsp.codelens.enable(true)                     -- Virtual text code lenses
+--   vim.lsp.completion.enable(true, client_id, bufnr, { autotrigger = true }) -- Native LSP autotrigger completion
+--   vim.lsp.document_color.enable(true, nil, { style = "background" }) -- Inline LSP color swatches
+--   vim.lsp.inline_completion.enable(true)            -- Native LSP inline ghost-text completion
+--   vim.lsp.linked_editing_range.enable(true)         -- Simultaneous editing of linked symbols (e.g. HTML tags)
+--   vim.lsp.on_type_formatting.enable(true)           -- Format while typing on trigger characters
+--   vim.lsp.semantic_tokens.enable(true)              -- LSP semantic token highlighting
+--   vim.lsp.log.set_level("warn")                     -- LSP log level ("off", "error", "warn", "info", "debug", "trace")
+--
+-- Native vim.diagnostic.config({ ... }) options:
+--   virtual_text = true / { prefix = "●", source = "if_many" } -- Inline diagnostic text
+--   virtual_lines = false / { current_line = true }   -- Diagnostic lines below code
+--   signs = true / { text = { ... }, texthl = { ... }, numhl = { ... } } -- Signcolumn diagnostic icons
+--   underline = true                                  -- Underline diagnostic ranges
+--   update_in_insert = false                          -- Update diagnostics during Insert mode
+--   severity_sort = true                              -- Sort diagnostics by severity
+--   float = { border = "rounded", source = "if_many", header = "", prefix = "" } -- Diagnostic float style
+--   jump = { wrap = true, float = false }             -- Diagnostic jump wrapping & auto-float

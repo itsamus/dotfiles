@@ -1,0 +1,39 @@
+color background          color240   default
+color listnormal          color85    default
+color listfocus           color235   color83 bold
+color listnormal_unread   color40    default
+color listfocus_unread    color235   color83 bold
+color title               color240   default
+color info                color240   default
+color hint-key            color85    default
+# color hint-keys-delimiter color192    color192
+color hint-separator      color243   default
+color hint-description    color248   default
+color article             color157   default
+color end-of-text-marker  color0     color0
+
+# highlight article ".*" color157 default
+# highlight article "^Link: https.*$" color240 default
+# highlight article "^Link\\[.*$" color243 default
+# highlight article "^Links:" color243 default
+# highlight article "\\[[^]]*\\]" color248 default
+# highlight article "\\[[^]]*\\]:" color248 default
+# highlight article "\\(link\\)" color240 default
+# highlight article "https.*$" color111 default
+# 
+# highlight article "^(Feed|Title|Author|Date|Flags):.*$" color243 default
+# highlight article "^(Feed|Title|Author|Date|Flags):" color240 default
+
+highlight article ".*" color194 default
+highlight article "\\(link\\)" color248 default
+highlight article "\\(iframe\\)" color248 default
+highlight article "\\(image\\)" color248 default
+highlight article "^Links:" color243 default
+highlight article "^Link\\[.*$" color243 default
+highlight article "^Image\\[.*$" color243 default
+highlight article "\\[[^]]*\\]" color248 default
+highlight article "\\[[^]]*\\]:" color248 default
+highlight article "^Link: https.*$" color240 default
+highlight article "^(Feed|Title|Author|Date|Flags):.*$" color243 default
+highlight article "^(Feed|Title|Author|Date|Flags):" color240 default
+highlight article "https?://[^ ]+" color111 default

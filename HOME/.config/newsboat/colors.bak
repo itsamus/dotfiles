@@ -1,0 +1,21 @@
+highlight (parameters: <target> <regex> <fgcolor> [<bgcolor> [<attribute> ...]]; default value:
+n/a)
+With this command, you can highlight text parts in the feed list, the article list and the
+article view. (example: highlight all "newsboat" red)
+
+highlight-article (parameters: <filterexpr> <fgcolor> <bgcolor> [<attribute> ...]; default value:
+n/a)
+With this command, you can highlight articles in the article list if they match a filter
+expression. (example: highlight-article "author =~ \"Andreas Krennmair\"" white red bold)
+
+highlight-feed (parameters: <filterexpr> <fgcolor> <bgcolor> [<attribute> ...]; default value:
+n/a)
+With this command, you can highlight feeds in the feed list if they match a filter expression.
+(example: highlight-feed unread › 100 white red bold)
+
+search-highlight-colors (parameters: <fgcolor> <bgcolor> [<attribute> ...]; default value: black
+yellow bold)
+This configuration command specifies the highlighting colors when searching for text from the
+article view. (example: search-highlight-colors white black bold)
+
+

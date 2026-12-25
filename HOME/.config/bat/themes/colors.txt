@@ -1,0 +1,11 @@
+#191919  #f92649  #fdb082  #E6DB74  #A6E22E  #89BDFF  #CC00FF  
+#3B3A32  #F92672  #FAB85A  #FFE66D  #e9fdac  #6699cc  #CD5AC5  
+#3D3D3D  #ff5e5e  #FFD2A6  #F1FA8C  #ecfdb9  #66D9EF  #d699ff  
+#515151  #fc9354  #fbdfb5           #d0d0d0  #66a9ec  #FFB2F9  
+#565656  #ff8942  #fbe3bf                    #8cdaff  #E5A5E0  
+#6d6d6d  #ff9664                             #90E7F7  #D66990  
+#75715E                                      #97d8ea  #E05D8C  
+#999999                                               #FFD0FB  
+#F8F8F0                                               #FFE1FC  
+#F8F8F2   
+#ffffff   
