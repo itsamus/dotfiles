@@ -1,0 +1,30 @@
+# pdfterm Theme Configuration (Default: Tokyo Night Moon)
+# All color values must be in #RRGGBB hex format.
+# Configure in ~/.config/pdfterm/config.toml with:
+#   theme = "/path/to/theme.toml"
+
+# Surfaces & Backgrounds
+bg = "#222436"           # Main background, picker surface, terminal background
+bg_dark = "#222436"      # Status bar background, picker chrome, active tab foreground
+bg_dark1 = "#191b29"     # Tab bar background, picker backdrop
+bg_highlight = "#222436" # Picker selection highlight
+
+# Foregrounds & Muted Text
+fg = "#c8d3f5"           # Primary foreground text
+fg_dark = "#828bb8"      # Dimmed foreground text
+comment = "#636da6"      # Muted text, comments in status bar and picker
+dark3 = "#545c7e"        # Inactive tab text, tab bar separator
+
+# Accents & Semantic Colors
+blue = "#82aaff"         # Active tab background, picker accent, status bar primary info
+blue1 = "#65bcff"        # Picker directory entries
+blue7 = "#394b70"        # Picker borders
+cyan = "#86e1fc"         # Link highlight, loading indicator, status bar zoom/mode
+green = "#c3e88d"        # Status bar fit mode / positive indicators
+magenta = "#c099ff"      # Picker matched characters, status bar mode flags
+yellow = "#ffc777"       # Search highlight, recent items, warnings
+
+# PDF Page Dark Mode Colors (used when dark_mode = true)
+[document]
+background = "#1e2030"   # PDF page background in dark mode (defaults to bg_dark)
+foreground = "#c8d3f5"   # PDF page foreground/ink in dark mode (defaults to fg)

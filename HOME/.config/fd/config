@@ -1,0 +1,1 @@
+fd --hidden --ignore-case --follow --strip-cwd-prefix=always 

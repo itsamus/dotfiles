@@ -1,0 +1,36 @@
+## Folders to ignore
+.cache/
+.languages/
+.local/
+Applications/
+Downloads/
+Music/
+Pictures/
+Videos/
+Wiki/
+dotfiles/
+dotfiles-priv/
+go/
+wikibak/
+
+.config/deno/
+.config/ffmpeg/
+.config/font-manager/
+.config/fontconfig/
+.config/fontforge/
+.config/gnupg/
+.config/go/
+.config/npm/
+.config/password-store/
+.config/pulse/
+.config/retroarch/
+.config/rtorrent/
+.config/systemd/
+.config/tldr/
+.config/yt-dlp/
+
+
+## Don't hide these folders/files
+!.local/fonts/
+!.local/fonts/**
+

@@ -1,0 +1,8 @@
+# Bestandsformaten
+to: vimdoc
+
+# Geef de data-map op zodat Pandoc je templates en instellingen kan vinden
+data-dir: /home/itsamus/.config/pandoc
+
+# Eventuele extra opties (optioneel)
+standalone: true

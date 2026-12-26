@@ -1,101 +1,49 @@
--- vim.keymap.set('n', '<leader>wa', function()
---     local dir = "/home/itsamus/Wiki/0_INBOX"
---
---     if vim.fn.isdirectory(dir) == 0 then
---         print("DIR DOES NOT EXIST: " .. dir)
---         return
---     end
---
---     local handle = vim.loop.fs_scandir(dir)
---     local max_num = 0
---
---     if handle then
---         while true do
---             local name = vim.loop.fs_scandir_next(handle)
---             if not name then break end
---
---             -- Matcht nummers vooraan zoals 1_261206_17-02.wiki
---             local num = name:match("^(%d+)_%d%d%d%d%d%d_%d%d%-%d%d%.wiki$")
---             if num then
---                 max_num = math.max(max_num, tonumber(num))
---             end
---         end
---     end
---
---     local next_num = max_num + 1
---     if next_num > 9999 then
---         print("MAX LIMIT OF 9999 HAS BEEN REACHED")
---         return
---     end
---
---     local timestamp = os.date("%y%m%d_%I%M")
---     local filename = string.format("%d_%s.wiki", next_num, timestamp)
---     local filepath = dir .. "/" .. filename
---
---     vim.cmd("edit " .. vim.fn.fnameescape(filepath))
---     if vim.fn.filereadable(filepath) == 0 or (vim.fn.line("$") == 1 and vim.fn.getline(1) == "") then
---         local date = os.date("%y-%m-%d  %H:%M")
---         local template = {
---             "---------------------------------------------",
---             " source   :  ",
---             " tags     :  ",
---             " created  :  " .. date,
---             "---------------------------------------------",
---             "",
---             "* ",
---         }
---         vim.api.nvim_buf_set_lines(0, 0, -1, false, template)
---     end
--- end, { desc = "New timestamped .wiki file" })
---
--- return { name = "keymaps" }
-
 vim.keymap.set('n', '<leader>wa', function()
-    local dir = "/home/itsamus/Wiki/0_INBOX"
+  local dir = "/home/itsamus/Wiki/0_INBOX"
 
-    if vim.fn.isdirectory(dir) == 0 then
-        print("DIR DOES NOT EXIST: " .. dir)
-        return
+  if vim.fn.isdirectory(dir) == 0 then
+    print("DIR DOES NOT EXIST: " .. dir)
+    return
+  end
+
+  local handle = vim.loop.fs_scandir(dir)
+  local max_num = 0
+
+  if handle then
+    while true do
+      local name = vim.loop.fs_scandir_next(handle)
+      if not name then break end
+
+      -- Matcht nummers vooraan zoals 1_261206_0512.wiki
+      local num = name:match("^(%d+)_%d%d%d%d%d%d_%d%d%d%d%.wiki$")
+      if num then
+        max_num = math.max(max_num, tonumber(num))
+      end
     end
+  end
 
-    local handle = vim.loop.fs_scandir(dir)
-    local max_num = 0
+  local next_num = max_num + 1
+  if next_num > 9999 then
+    print("MAX LIMIT OF 9999 HAS BEEN REACHED")
+    return
+  end
 
-    if handle then
-        while true do
-            local name = vim.loop.fs_scandir_next(handle)
-            if not name then break end
+  local timestamp = os.date("%y%m%d_%I%M")
+  local filename = string.format("%d_%s.wiki", next_num, timestamp)
+  local filepath = dir .. "/" .. filename
 
-            -- Matcht nummers vooraan zoals 1_261206_0512.wiki
-            local num = name:match("^(%d+)_%d%d%d%d%d%d_%d%d%d%d%.wiki$")
-            if num then
-                max_num = math.max(max_num, tonumber(num))
-            end
-        end
-    end
-
-    local next_num = max_num + 1
-    if next_num > 9999 then
-        print("MAX LIMIT OF 9999 HAS BEEN REACHED")
-        return
-    end
-
-    local timestamp = os.date("%y%m%d_%I%M")
-    local filename = string.format("%d_%s.wiki", next_num, timestamp)
-    local filepath = dir .. "/" .. filename
-
-    vim.cmd("edit " .. vim.fn.fnameescape(filepath))
-    if vim.fn.filereadable(filepath) == 0 or (vim.fn.line("$") == 1 and vim.fn.getline(1) == "") then
-        local date = os.date("%y-%m-%d  %H:%M")
-        local template = {
-            "---------------------------------------------",
-            " source   :  ",
-            " tags     :  ",
-            " created  :  " .. date,
-            "---------------------------------------------",
-            "",
-            "* ",
-        }
-        vim.api.nvim_buf_set_lines(0, 0, -1, false, template)
-    end
+  vim.cmd("edit " .. vim.fn.fnameescape(filepath))
+  if vim.fn.filereadable(filepath) == 0 or (vim.fn.line("$") == 1 and vim.fn.getline(1) == "") then
+    local date = os.date("%y-%m-%d  %H:%M")
+    local template = {
+      "---------------------------------------------",
+      " source   :  ",
+      " tags     :  ",
+      " created  :  " .. date,
+      "---------------------------------------------",
+      "",
+      "* ",
+    }
+    vim.api.nvim_buf_set_lines(0, 0, -1, false, template)
+  end
 end, { desc = "New timestamped .wiki file" })

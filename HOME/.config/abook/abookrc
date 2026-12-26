@@ -1,0 +1,154 @@
+## ────────────────────╮
+## ABOOK configuration │
+## ────────────────────┴────────────────────────────────────────────────────────
+## Table of Contents
+
+# Defines a new custom field. type can be one of 'string' (default) , 'emails', 'list', or 'date'.
+# field identifier = human_readable_name [ , type ]
+
+# Defines a view/tab, with fieldN being the identifier of a field declared with the field command, or the identifier of a standard field.
+# view view name = field1 [ , field2, ... ]
+
+
+# Defines whether the addressbook is automatically saved on exit. Default is true.
+set autosave=true
+
+
+# Specifies how fields not declared with the field command nor in a view should be preserved while loading an abook database. Default is standard.
+#    all         preserve any completely unknown field.
+#    standard    only preserve the standard fields (see a list in the description of the view command) and the legacy 'custom[1-5]' fields.
+#    none        discards any unknown field.
+set preserve_fields=none
+
+
+# Defines the way entries are displayed in the main list. This is a string containing field names enclosed between braces, with an optional width limit specified
+# by  a  number (right alignment if negative) after the field name and a colon, and an arbitrary number of alternative fields (first with non empty content is to
+# be displayed) separated by vertical bars. For instance:
+# {name:22}
+#      displays the name field with a maximal width of 22 characters.
+# {phone:-12|workphone|mobile}
+#      displays (right aligned within a width of 13 characters), either the phone, workphone or mobile field, whichever being the first to be non-empty.
+# Default is " {name:22} {email:40} {phone:12|workphone|mobile}"
+## index_format=format_string
+
+
+# Defines whether all email addresses for a contact are shown in the main list view. Default is true.
+#     emailpos
+#     extra_column
+#     extra_alternative
+#     extrapos
+#     Obsoleted by index_format.
+set show_all_emails=true
+
+
+# Command used to start mutt
+set mutt_command=neomutt
+
+
+# Defines whether to return all email addresses matching the search criteria to a mutt query. Default is true.
+set mutt_return_all_emails=true
+
+
+# Defines the command to used when printing the addressbook. Default is "lpr".
+## set print_command=command
+
+
+# Defines the command used to start the web browser to view a contact's URL. Default is "lynx".
+## set www_command=command
+
+
+# Defines the style of address formatting to be used when exporting as text / printing the database (European, UK, or USA). Default is European ("eu").
+set address_style=eu
+
+
+# This option allows you to force Abook use only ASCII characters. This option is useful if your terminal doesn't support non-ASCII characters. Default is false.
+set use_ascii_only=false
+
+
+
+# Defines whether to avoid adding addresses already in data. Default is false.
+set add_email_prevent_duplicates=true
+
+
+# Defines the field to be used by the "sort by field" command. Default is "nick" (Nickname/Alias).
+## set sort_field=field
+
+
+# Defines if the cursor is visible in main display. Default is false.
+set show_cursor=false
+
+
+# Defines if navigation via the mouse is activated. Default is false. Most terminals can also inhibit ncurses mouse events at runtime by holding  the  Shift  key
+# (restoring mouse-selection behavior).
+set use_mouse=true
+
+
+# Defines the number of lines the address list is scrolled by on a mouse wheel action. This option only takes effect if use_mouse is enabled. Default is 2.
+set scroll_speed=3
+
+
+# Defines if the output of abook is colorized. Default is false.
+set use_colors=true
+
+
+# # Color settings:
+# # Where color can be: default, black, red, green, yellow, blue, magenta, cyan, white
+
+# Foreground color for header bar
+set color_header_fg=white
+# Background color for header bar
+set color_header_bg=default
+
+# Foreground color for footer bar
+set color_footer_fg=white
+# Background color for footer bar
+set color_footer_bg=default
+
+# Foreground color for normal list entries with even index in the list (starting with index 0)
+set color_list_even_fg=white
+# Background color for normal list entries with even index in the list (starting with index 0)
+set color_list_even_bg=default
+
+# Foreground color for normal list entries with odd index in the list (starting with index 0)
+set color_list_odd_fg=white
+# Background color for normal list entries with odd index in the list (starting with index 0)
+set color_list_odd_bg=default
+
+# Foreground color for the list header
+set color_list_header_fg=cyan
+# Background color for the list header
+set color_list_header_bg=default
+
+# Foreground color for highlighted list entries
+set color_list_highlight_fg=black
+# Background color for highlighted list entries
+set color_list_highlight_bg=cyan
+
+# Foreground color for tab borders on details page
+set color_tab_border_fg=white
+# Background color for tab borders on details page
+set color_tab_border_bg=default
+
+# Foreground color for tab labes on details page
+set color_tab_label_fg=white
+# Background color for tab labes on details page
+set color_tab_label_bg=default
+
+# Foreground color for field names on details page
+set color_field_name_fg=white
+# Background color for field names on details page
+set color_field_name_bg=default
+
+# Foreground color for field values on details page
+set color_field_value_fg=cyan
+# Background color for field values on details page
+set color_field_value_bg=default
+
+# Declare a few custom fields
+field pager = Pager
+
+# Define how fields should be displayed in tabs
+view CONTACT = name, mobile, email
+
+# Format of entries lines in list
+set index_format=" {name:22} {email:40} {mobile:12}"

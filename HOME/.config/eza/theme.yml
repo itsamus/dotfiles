@@ -1,0 +1,190 @@
+colourful: true
+
+filekinds:
+  normal:       {foreground: Default, is_bold: false}
+  directory:    {foreground: Blue,    is_bold: false}
+  symlink:      {foreground: Cyan,    is_bold: false}
+  pipe:         {foreground: Yellow,  is_bold: false}
+  block_device: {foreground: Yellow,  is_bold: false}
+  char_device:  {foreground: Yellow,  is_bold: false}
+  socket:       {foreground: Red,     is_bold: false}
+  special:      {foreground: Yellow,  is_bold: false}
+  executable:   {foreground: Green,   is_bold: false}
+  mount_point:  {foreground: Blue,    is_bold: false, is_underline: true}
+
+perms:
+  user_read:          {foreground: DarkGray, is_bold: false}
+  user_write:         {foreground: DarkGray, is_bold: false}
+  user_execute_file:  {foreground: Green,    is_bold: false, is_underline: false}
+  user_execute_other: {foreground: Green,    is_bold: false}
+  group_read:         {foreground: DarkGray, is_bold: false}
+  group_write:        {foreground: DarkGray, is_bold: false}
+  group_execute:      {foreground: Green,    is_bold: false}
+  other_read:         {foreground: DarkGray, is_bold: false}
+  other_write:        {foreground: DarkGray, is_bold: false}
+  other_execute:      {foreground: Green,    is_bold: false}
+  special_user_file:  {foreground: Purple,   is_bold: false}
+  special_other:      {foreground: Purple,   is_bold: false}
+  attribute:          {foreground: DarkGray, is_bold: false}
+
+size:
+  major:       {foreground: DarkGray, is_bold: false}
+  minor:       {foreground: DarkGray, is_bold: false}
+  number_byte: {foreground: DarkGray, is_bold: false}
+  number_kilo: {foreground: DarkGray, is_bold: false}
+  number_mega: {foreground: DarkGray, is_bold: false}
+  number_giga: {foreground: DarkGray, is_bold: false}
+  number_huge: {foreground: DarkGray, is_bold: false}
+  unit_byte:   {foreground: DarkGray, is_bold: false}
+  unit_kilo:   {foreground: DarkGray, is_bold: false}
+  unit_mega:   {foreground: DarkGray, is_bold: false}
+  unit_giga:   {foreground: DarkGray, is_bold: false}
+  unit_huge:   {foreground: DarkGray, is_bold: false}
+
+users:
+  user_you:    {foreground: DarkGray, is_bold: false}
+  user_root:   {foreground: DarkGray, is_bold: false}
+  user_other:  {foreground: DarkGray, is_bold: false}
+  group_yours: {foreground: DarkGray, is_bold: false}
+  group_other: {foreground: DarkGray, is_bold: false}
+  group_root:  {foreground: DarkGray, is_bold: false}
+
+links:
+  normal:          {foreground: LightCyan, is_bold: false}
+  multi_link_file: {foreground: Cyan,      background: Yellow, is_bold: false}
+
+git:
+  new:        {foreground: Green,   is_bold: false}
+  modified:   {foreground: Blue,    is_bold: false}
+  deleted:    {foreground: Red,     is_bold: false}
+  renamed:    {foreground: Yellow,  is_bold: false}
+  typechange: {foreground: Purple,  is_bold: false}
+  ignored:    {foreground: Default, is_dimmed: true, is_bold: false}
+  conflicted: {foreground: Red,     is_bold: false}
+
+git_repo:
+  branch_main:  {foreground: Green,  is_bold: false}
+  branch_other: {foreground: Yellow, is_bold: false}
+  git_clean:    {foreground: Green,  is_bold: false}
+  git_dirty:    {foreground: Yellow, is_bold: false}
+
+security_context:
+  colon: {foreground: Default, is_dimmed: true, is_bold: false}
+  user:  {foreground: Blue,    is_bold: false}
+  role:  {foreground: Green,   is_bold: false}
+  typ:   {foreground: Yellow,  is_bold: false}
+  range: {foreground: Cyan,    is_bold: false}
+
+file_type:
+  image:      {foreground: Purple, is_bold: false}
+  video:      {foreground: Purple, is_bold: false}
+  music:      {foreground: Cyan,   is_bold: false}
+  lossless:   {foreground: Cyan,   is_bold: false}
+  crypto:     {foreground: Green,  is_bold: false}
+  document:   {foreground: Green,  is_bold: false}
+  compressed: {foreground: Red,    is_bold: false}
+  temp:       {foreground: White,  is_bold: false}
+  compiled:   {foreground: Yellow, is_bold: false}
+  build:      {foreground: Yellow, is_bold: false, is_underline: true}
+  source:     {foreground: Yellow, is_bold: false}
+
+punctuation: {foreground: DarkGray, is_bold:      false}
+date:        {foreground: DarkGray, is_bold:      false}
+inode:       {foreground: Purple,   is_bold:      false}
+blocks:      {foreground: Cyan,     is_bold:      false}
+header:      {foreground: Default,  is_underline: true}
+octal:       {foreground: Purple,   is_bold:      false}
+flags:       {foreground: Default,  is_bold:      false}
+
+symlink_path:        {foreground: Cyan,    is_bold:      false}
+control_char:        {foreground: Red,     is_bold:      false}
+broken_symlink:      {foreground: Red,     is_bold:      false}
+broken_path_overlay: {foreground: Default, is_underline: true, is_bold: false}
+
+filenames:
+  # Containers & Build
+  Dockerfile:         {filename: {foreground: "#2496ed", is_bold: false}}
+  Containerfile:      {filename: {foreground: "#2496ed", is_bold: false}}
+  .dockerignore:      {filename: {foreground: "#2496ed", is_bold: false}}
+  docker-compose.yml: {filename: {foreground: "#2496ed", is_bold: false}}
+  compose.yml:        {filename: {foreground: "#2496ed", is_bold: false}}
+  Makefile:           {filename: {foreground: "#f38ba8", is_bold: false}}
+  CMakeLists.txt:     {filename: {foreground: "#f38ba8", is_bold: false}}
+  Justfile:           {filename: {foreground: "#f38ba8", is_bold: false}}
+  Taskfile.yml:       {filename: {foreground: "#f38ba8", is_bold: false}}
+
+  # Git
+  .gitignore:         {filename: {foreground: "#f14e32", is_bold: false}}
+  .gitattributes:     {filename: {foreground: "#f14e32", is_bold: false}}
+  .gitmodules:        {filename: {foreground: "#f14e32", is_bold: false}}
+
+  # Documentatie & Licenties
+  README.md:          {filename: {foreground: "#89dceb", is_bold: false, is_underline: true}}
+  LICENSE:            {filename: {foreground: "#f9e2af", is_bold: false}}
+  LICENSE.md:         {filename: {foreground: "#f9e2af", is_bold: false}}
+  CHANGELOG.md:       {filename: {foreground: "#a6e3a1", is_bold: false}}
+
+  # Package Managers & Dependencies
+  Cargo.toml:         {filename: {foreground: "#dea584", is_bold: false}}
+  Cargo.lock:         {filename: {foreground: "#dea584", is_bold: false}}
+  package.json:       {filename: {foreground: "#a6e3a1", is_bold: false}}
+  package-lock.json:  {filename: {foreground: "#a6e3a1", is_bold: false}}
+  pnpm-lock.yaml:     {filename: {foreground: "#ffbc2d", is_bold: false}}
+  yarn.lock:          {filename: {foreground: "#2c8ebb", is_bold: false}}
+  go.mod:             {filename: {foreground: "#00add8", is_bold: false}}
+  go.sum:             {filename: {foreground: "#00add8", is_bold: false}}
+  requirements.txt:   {filename: {foreground: "#ffbc2d", is_bold: false}}
+  pyproject.toml:     {filename: {foreground: "#ffbc2d", is_bold: false}}
+
+  # Omgeving, Shell & Editor
+  .env:               {filename: {foreground: "#f9e2af", is_bold: false}}
+  .env.example:       {filename: {foreground: "#f9e2af", is_bold: false}}
+  .env.local:         {filename: {foreground: "#f9e2af", is_bold: false}}
+  .env.production:    {filename: {foreground: "#f38ba8", is_bold: false}}
+  .editorconfig:      {filename: {foreground: "#9c9c9c", is_bold: false}}
+  flake.nix:          {filename: {foreground: "#7ebae4", is_bold: false}}
+  .zshrc:             {filename: {foreground: "#955be3", is_bold: false}}
+  .bashrc:            {filename: {foreground: "#955be3", is_bold: false}}
+  .profile:           {filename: {foreground: "#955be3", is_bold: false}}
+  inputrc:            {filename: {foreground: "#955be3", is_bold: false}}
+
+extensions:
+  # Programmeertalen & Shell
+  lua:  {filename: {foreground: "#51afef"}} # Helderblauw
+  rs:   {filename: {foreground: "#dea584"}} # Roestbruin
+  py:   {filename: {foreground: "#ffbc2d"}} # Goudgeel
+  js:   {filename: {foreground: "#f7df1e"}} # Felgeel
+  jsx:  {filename: {foreground: "#61dafb"}} # React-cyaan
+  ts:   {filename: {foreground: "#3178c6"}} # TypeScript-blauw
+  tsx:  {filename: {foreground: "#3178c6"}} # TypeScript-blauw
+  go:   {filename: {foreground: "#00add8"}} # Cyaanblauw
+  c:    {filename: {foreground: "#a8b9cc"}} # Staalgrijs
+  cpp:  {filename: {foreground: "#a8b9cc"}} # Staalgrijs
+  sql:  {filename: {foreground: "#e38c00"}} # SQL-oranje
+  sh:   {filename: {foreground: "#4e9a06"}} # Terminal-groen
+  bash: {filename: {foreground: "#4e9a06"}} # Terminal-groen
+  zsh:  {filename: {foreground: "#4e9a06"}} # Terminal-groen
+  fish: {filename: {foreground: "#4e9a06"}} # Terminal-groen
+  nix:  {filename: {foreground: "#7ebae4"}} # Nix-blauw
+
+  # Web, Configuratie & Data
+  html: {filename: {foreground: "#e34f26"}} # Oranjerood
+  css:  {filename: {foreground: "#1572b6"}} # Diepblauw
+  scss: {filename: {foreground: "#cf649a"}} # Sass-roze
+  xml:  {filename: {foreground: "#e37933"}} # XML-oranje
+  json: {filename: {foreground: "#fbc02d"}} # Amber
+  yaml: {filename: {foreground: "#cb171e"}} # Rood
+  yml:  {filename: {foreground: "#cb171e"}} # Rood
+  toml: {filename: {foreground: "#9c9c9c"}} # Grijs
+  ini:  {filename: {foreground: "#9c9c9c"}} # Grijs
+  conf: {filename: {foreground: "#e5c07b"}} # Warm goud
+  csv:  {filename: {foreground: "#89dceb"}} # Lichtblauw
+
+  # Documentatie, Archieven & Sleutels
+  md:   {filename: {foreground: "#e5c07b"}} # Warm goud
+  txt:  {filename: {foreground: "#b0bec5"}} # Lichtgrijs
+  pdf:  {filename: {foreground: "#f38ba8"}} # Zachtrood
+  log:  {filename: {foreground: "#6c7086"}} # Gedempt grijs
+  zip:  {filename: {foreground: "#f38ba8"}} # Zachtrood
+  gz:   {filename: {foreground: "#f38ba8"}} # Zachtrood
+  key:  {filename: {foreground: "#f9e2af"}} # Zachtgeel

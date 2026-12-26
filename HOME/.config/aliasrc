@@ -35,10 +35,12 @@ alias you="xdg-open https://www.youtube.com/"
 # abook is @ scripts
 # alias wget='wget --hsts-file="$XDG_STATE_HOME/wget-hsts'
 alias bat='echo -e "this was run by a script [bat = batcat]\n" && batcat'       # Cat replacement
-alias ddgr='__DDGR'
+alias ddgr='RUN__DDGR'
+alias croc='RUN__CROC'
 alias calc='qalc'        # Run the calculator
-alias sl='SL_RUN'
-alias gh='GH_RUN'
+alias sl='RUN__SL'
+alias deepl='RUN__DEEPL'
+alias gh='RUN__GH'
 alias cp='cp -ir'        # Copy a file or directory
 alias df='df_logic'     # Free disk space || size current folder
 alias h='history'        # Show the history
@@ -66,16 +68,9 @@ alias rm='rm -rfi'       # Remove a file or directory
 ## ─────────────────────────────────────────────────────────────────────────────
 ## 6.SCRIPTS
 
-alias abook='bash $HOME/Documents/scripts/abook.sh'
-alias define='bash $HOME/scripts/define.sh'            # Define a word
-alias weeknummer='bash $HOME/scripts/weeknummer.sh'    # Week number
-alias ftag='python3 $HOME/scripts/tag_generator.py'    # Make a (file tag)
-alias hetweer='bash $HOME/scripts/hetweer.sh'          # Look up the wheater
+# alias abook='bash $HOME/Documents/scripts/abook.sh'
+alias weeknummer='bash $HOME/Desktop/Scripts/weeknummer.sh'    # Week number
 alias zara='bash $HOME/scripts/ZARA.sh'                # Work description
-alias pof='bash $HOME/scripts/pof.sh'                  # Add poffen data
-alias poflijst='bash $HOME/scripts/poflijst.sh'                  # Add poffen data
-alias minpof='bash $HOME/scripts/minpof.sh'                  # Add poffen data
-alias wwgen='$HOME/scripts/wwgen.py'
 
 
 ## ─────────────────────────────────────────────────────────────────────────────

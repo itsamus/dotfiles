@@ -1,0 +1,97 @@
+# ==============================================================================
+# 1. Reset bestaande regex-kleuren op index, header en body
+# ==============================================================================
+uncolor index *
+uncolor index_author *
+uncolor index_subject *
+uncolor header *
+uncolor body *
+
+# ==============================================================================
+# 2. Algemene interface & status
+# ==============================================================================
+color normal            #cdd6f4 #0b0b0f
+color indicator         #121212 #0088cc
+color status            #6c7086 default
+color tree              #6c7086 default
+color tilde             #45475a default
+color message           #a6e3a1 default
+color error             #f38ba8 #1e1e2e
+color prompt            #f9e2af default
+color search            #1e1e2e #f9e2af
+color markers           #f38ba8 default
+color bold              #f5e0dc default
+color underline         #89b4fa default
+
+# ==============================================================================
+# 3. Index (Berichtenlijst en kolommen)
+# ==============================================================================
+color index             #cdd6f4 default ".*"
+color index             #89dceb default "~N"
+color index             #89b4fa default "~U"
+color index             #f9e2af default "~F"
+color index             #cba6f7 default "~T"
+color index             #f38ba8 default "~D"
+color index             #6c7086 default "~Q"
+
+color index_author      #144bb8 default ".*"
+color index_author      #144bb8 default "~N"
+color index_author      #144bb8 default "~T"
+color index_author      #f9e2af default "~F"
+
+color index_subject     #cdd6f4 default ".*"
+color index_subject     #6691e5 default "~N"
+color index_subject     #f9e2af default "~F"
+
+color index_date        #45475a default
+color index_number      #74c7ec default
+color index_flags       #f9e2af default
+color index_size        #a6adc8 default
+color index_tag         #cba6f7 default
+
+# ==============================================================================
+# 4. Pager (Berichtweergave, headers, citaten en body)
+# ==============================================================================
+color header            #89b4fa default
+color header            #ee5d84 default "^From:"
+color header            #a6e3a1 default "^(To|Cc|Bcc):"
+color header            #cdd6f4 default "^Subject:"
+color header            #45475a default "^Date:"
+
+color quoted            #a6e3a1 default
+color quoted1           #89dceb default
+color quoted2           #cba6f7 default
+color quoted3           #f9e2af default
+color quoted4           #f38ba8 default
+color quoted5           #fab387 default
+
+color signature         #6c7086 default
+color attachment        #fab387 default
+
+color body              #89b4fa default "(https?|ftp)://[^ ]+"
+color body              #89dceb default "[[:alnum:]._%+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}"
+color body              #a6e3a1 default "(Good signature)"
+color body              #f38ba8 default "(BAD signature)"
+color body              #f9e2af default "^gpg: "
+
+# ==============================================================================
+# 5. Sidebar (Mappenoverzicht)
+# ==============================================================================
+color sidebar_background  #181920 #181920
+color sidebar_highlight   #1e1e2e #89b4fa
+color sidebar_divider     #6c7086 default
+color sidebar_flagged     #f9e2af #181920 
+color sidebar_new         #144bb8 #181920 
+color sidebar_unread      #144bb8 #181920 
+color sidebar_ordinary    #a9b0cb #181920 
+
+
+# ==============================================================================
+# 6. Compose / Overige schermen
+# ==============================================================================
+color compose_header    #89b4fa default
+color compose_security_encrypt #a6e3a1 default
+color compose_security_sign    #89dceb default
+color compose_security_both    #94e2d5 default
+color compose_security_none    #f38ba8 default
+color progress          #1e1e2e #a6e3a1

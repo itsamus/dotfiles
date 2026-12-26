@@ -1,0 +1,23 @@
+# Color files by types
+# Note that this may cause completion text blink in some terminals (e.g. xterm).
+set colored-completion-prefix On
+
+# If set to On, readline displays possible completions using different colors to indicate their file type. ‧The color definitions are taken from the value of the$
+# LS_COLORS environment variable.$
+set colored-stats On
+
+set completion-ignore-case On
+
+
+
+
+# Append char to indicate type
+set visible-stats On
+# Mark symlinked directories
+set mark-symlinked-directories On
+# Color the common prefix
+set colored-completion-prefix On
+# Color the common prefix in menu-complete
+set menu-complete-display-prefix On
+
+set completion-map-case  on

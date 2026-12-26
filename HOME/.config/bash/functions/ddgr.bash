@@ -1,4 +1,4 @@
-__DDGR() {
+RUN__DDGR() {
     local opts=(
         --num 9
         --colors iXefix

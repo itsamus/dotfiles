@@ -1,0 +1,14 @@
+#!/bin/sh
+while read file
+do
+        fullpath=$(readlink -fn "$file")
+        case "$1" in
+        "C-d")
+                mv "$fullpath" ~/.trash ;;
+        "C-c")
+                echo -n "$fullpath" | xclip -selection clipboard ;;
+        "C-y")
+                xclip -selection clipboard -t image/png "$fullpath" ;;
+        esac
+done
+
